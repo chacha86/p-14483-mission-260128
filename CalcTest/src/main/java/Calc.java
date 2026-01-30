@@ -4,27 +4,65 @@ public class Calc {
 	public static int run(String input) {
 		index = 0;
 		String[] line = input.split(" ");
+		int result = plusAndMinus(line);
 
-		int acc = Integer.parseInt(line[index]);
-		index = 1;
-
-		return calculate(line, acc);
+		return result;
 	}
 
-	static int calculate(String[] line, int acc) {
-		if (index >= line.length) {
-			return acc;
+	public static int plusAndMinus(String[] line) {
+		int acc = multiplyAndDivide(line);
+
+		while (index < line.length) {
+			String op = line[index]; // index 증가로 operator 상태
+			if (!op.equals("+") && !op.equals("-")) {
+				break; // 덧셈 뺄셈이 아니면 바로 리턴
+			}
+
+			index++; // 연산자 소비, operand 상태
+			int secondOperand = multiplyAndDivide(line);
+
+			if (op.equals("+")) {
+				acc += secondOperand;
+			} else {
+				acc -= secondOperand;
+			}
 		}
 
-		String op = line[index];
-		int num = Integer.parseInt(line[index + 1]);
-		index += 2;
+		return acc;
+	}
 
-		if(op.equals("+")) return calculate(line, acc + num);
-		else if(op.equals("-")) return calculate(line, acc - num);
-		else if(op.equals("*")) return calculate(line, acc * num);
+	public static int multiplyAndDivide(String[] line) {
+		int acc = isDigitAndEnd(line);
 
-		throw new IllegalArgumentException("Unknown operator " + op);
+		while (index < line.length) {
+			String op = line[index]; // index 증가로 operator 상태
+			if (!op.equals("*") && !op.equals("/")) {
+				break; // 곱셈 나눗셈이 아니면 바로 리턴
+			}
+
+			index++; // 연산자 소비, operand 상태
+			int secondOperand = isDigitAndEnd(line);
+
+			if (op.equals("*")) {
+				acc *= secondOperand;
+			} else {
+				acc /= secondOperand;
+			}
+		}
+		return acc;
+	}
+
+	public static int isDigitAndEnd(String[] line) {
+		if (index >= line.length) {
+			throw new IllegalArgumentException("end");
+		}
+
+		try {
+			return Integer.parseInt(line[index++]);
+		} catch (NumberFormatException e) {
+			throw new IllegalArgumentException("not number");
+		}
+
 	}
 
 }
