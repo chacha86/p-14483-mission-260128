@@ -22,6 +22,7 @@ public class Calc {
 
 		if(op.equals("+")) return calculate(line, acc + num);
 		else if(op.equals("-")) return calculate(line, acc - num);
+		else if(op.equals("*")) return calculate(line, acc * num);
 
 		throw new IllegalArgumentException("Unknown operator " + op);
 	}
