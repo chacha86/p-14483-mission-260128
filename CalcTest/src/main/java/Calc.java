@@ -3,7 +3,11 @@ public class Calc {
 
 	public static int run(String input) {
 		index = 0;
-		String[] line = input.split(" ");
+		String[] line = input
+			.replace("(", " ( ")
+			.replace(")", " ) ")
+			.trim()
+			.split(" ");
 		int result = plusAndMinus(line);
 
 		return result;
@@ -57,12 +61,22 @@ public class Calc {
 			throw new IllegalArgumentException("end");
 		}
 
+		if (line[index].equals("(")) { // 괄호 처리
+			index++; // 열린 괄호 소비, operator 상태
+			int value = plusAndMinus(line); // 사칙 연산 함수들 호출
+
+			if (index >= line.length || !line[index].equals(")")) {
+				throw new IllegalArgumentException("miss ')'");
+			}
+
+			index++; // 닫힌 괄호 소비, operator 상태
+			return value;
+		}
 		try {
 			return Integer.parseInt(line[index++]);
 		} catch (NumberFormatException e) {
-			throw new IllegalArgumentException("not number");
+			throw new IllegalArgumentException("not Number");
 		}
-
 	}
 
 }
