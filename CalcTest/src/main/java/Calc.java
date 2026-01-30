@@ -7,7 +7,7 @@ public class Calc {
 			.replace("(", " ( ")
 			.replace(")", " ) ")
 			.trim()
-			.split(" ");
+			.split("\\s+");
 		int result = plusAndMinus(line);
 
 		return result;
