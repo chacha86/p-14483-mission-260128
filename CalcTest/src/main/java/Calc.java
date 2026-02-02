@@ -63,8 +63,8 @@ public class Calc {
 		}
 
 		if (line[index].equals("-")) { // 빼기 부호 처리
-			index++; // 열린 괄호 소비, operator 상태
-			return -plusAndMinus(line);
+			index++; // - 연산자 소비, ( 혹은 숫자 operator 상태
+			return -isDigitAndEnd(line);
 		}
 
 		if (line[index].equals("(")) { // 괄호 처리
