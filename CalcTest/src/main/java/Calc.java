@@ -3,6 +3,7 @@ public class Calc {
 
 	public static int run(String input) {
 		index = 0;
+		// -(10 + 5) == -15
 		String[] line = input
 			.replace("(", " ( ")
 			.replace(")", " ) ")
@@ -59,6 +60,11 @@ public class Calc {
 	public static int isDigitAndEnd(String[] line) {
 		if (index >= line.length) {
 			throw new IllegalArgumentException("end");
+		}
+
+		if (line[index].equals("-")) { // 빼기 부호 처리
+			index++; // 열린 괄호 소비, operator 상태
+			return -plusAndMinus(line);
 		}
 
 		if (line[index].equals("(")) { // 괄호 처리
